@@ -1,47 +1,36 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+<div class="container py-4">
+<nav class="navbar navbar-expand-lg navbar-light bg-light rounded mb-4">
+<div class="container-fluid">
+<a class="navbar-brand" href="#">Vue To-Do Tracker</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<li class="nav-item">
+<router-link class="nav-link" to="/">Home</router-link>
+</li>
+<li class="nav-item">
+<router-link class="nav-link" to="/about">About</router-link>
+</li>
+</ul>
+<div class="d-flex align-items-center small text-muted">Persistent localStorage • Bootstrap</div>
+</div>
+</div>
+</nav>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
 
-  <main>
-    <TheWelcome />
-  </main>
+<router-view />
+
+
+<footer class="text-center mt-4 text-muted">Demo • Composition API & Options API • CRUD via localStorage</footer>
+</div>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
+
+<script>
+export default {
+name: 'App'
 }
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
+</script>
